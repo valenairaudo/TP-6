@@ -1,4 +1,3 @@
-// Clase Tarea
 class Tarea {
   constructor(titulo, descripcion) {
     this.titulo = titulo;
@@ -7,66 +6,43 @@ class Tarea {
   }
 
   marcarCompleta() {
-    this.completada = true;
+    this.completada = !this.completada;
   }
-
+  getNombre(){
+    return this.titulo
+  }
   getInfo() {
     let estado = this.completada ? "Completada" : "Pendiente";
-    return "Título: " + this.titulo + "\nDescripción: " + this.descripcion + "\nEstado: " + estado;
+    return this.descripcion + "\nEstado: " + estado;
+  }
+  getCompletada(){
+    return this.completada
   }
 }
 
-// --- Variables principales ---
-let tareas = [];
-let form = document.getElementById("formTarea");
-let lista = document.getElementById("listaTareas");
+let lista_tareas = [];
 
-// --- Cuando se envía el formulario ---
-form.addEventListener("submit", function(evento) {
-  evento.preventDefault();
+function guardar(){
+  var titulo = document.getElementById("titulo").value
+  var descripcion = document.getElementById("descripcion").value
 
-  let titulo = document.getElementById("titulo").value;
-  let descripcion = document.getElementById("descripcion").value;
+  var tarea = new Tarea(titulo, descripcion)
+  lista_tareas.push(tarea)
+  mostrarTarea()
+}
 
-  if (titulo !== "" && descripcion !== "") {
-    let nuevaTarea = new Tarea(titulo, descripcion);
-    tareas.push(nuevaTarea);
-    mostrarTareas();
-    form.reset();
-  }
-});
-
-// --- Mostrar tareas en pantalla ---
-function mostrarTareas() {
-  lista.innerHTML = "";
-
-  for (let i = 0; i < tareas.length; i++) {
-    let tarea = tareas[i];
-    let li = document.createElement("li");
-    li.className = "tarea";
-    if (tarea.completada) {
-      li.classList.add("completada");
-    }
-
-    li.innerHTML = `
-      <strong>${tarea.titulo}</strong>
-      <div class="botones">
-        <button onclick="completar(${i})">Completar</button>
-        <button onclick="verInfo(${i})">Ver Info</button>
-      </div>
-    `;
-
-    lista.appendChild(li);
+function mostrarTarea(){
+  document.getElementById("listaTareas").innerHTML = ""
+  for (var i = 0; i < lista_tareas.length; i++){
+    var tarea = lista_tareas[i]
+    document.getElementById("listaTareas").innerHTML += tarea.getNombre() + " - Descripcion: " + tarea.getInfo() + 
+    "<button onclick='cambiarCondicion(" + i + ")'>Cambiar Condicion</button> <br>"
   }
 }
 
-// --- Completar una tarea ---
-function completar(i) {
-  tareas[i].marcarCompleta();
-  mostrarTareas();
+function cambiarCondicion(indice){
+  lista_tareas[indice].marcarCompleta()
+  mostrarTarea()
 }
 
-// --- Ver información de una tarea ---
-function verInfo(i) {
-  alert(tareas[i].getInfo());
-}
+

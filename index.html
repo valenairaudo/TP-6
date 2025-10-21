@@ -12,11 +12,14 @@
   <form id="formTarea">
     <input type="text" id="titulo" placeholder="Título de la tarea" required>
     <textarea id="descripcion" placeholder="Descripción" required></textarea>
-    <button type="submit">Agregar Tarea</button>
+    
   </form>
+  <button onclick="guardar()">Agregar Tarea</button>
 
   <h2>Lista de Tareas</h2>
-  <ul id="listaTareas"></ul>
+  <div id="listaTareas">
+    
+  </div>
 
   <script src="script.js"></script>
 </body>
